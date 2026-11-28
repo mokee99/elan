@@ -13,6 +13,8 @@ const query = `
 `;
 
 
+// LOAD ARTICLES
+
 async function loadArticles() {
     if (!journalGrid) return;
 
@@ -52,5 +54,6 @@ async function loadArticles() {
         console.error("Error loading journal articles:", error);
     }
 }
+
 
 loadArticles();

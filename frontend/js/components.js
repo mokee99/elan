@@ -1,3 +1,5 @@
+// LOAD COMPONENT
+
 async function loadComponent(selector, path) {
     const container = document.querySelector(selector);
 
@@ -16,6 +18,8 @@ async function loadComponent(selector, path) {
     }
 }
 
+
+// NAVBAR
 
 function initNavbar() {
     const navbar = document.querySelector(".navbar");
@@ -49,6 +53,9 @@ function initNavbar() {
         link.addEventListener("click", closeMenu);
     });
 }
+
+
+// INITIALIZE COMPONENTS
 
 async function initComponents() {
     await Promise.all([

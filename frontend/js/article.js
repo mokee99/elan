@@ -1,9 +1,7 @@
 import { sanityFetch } from "./sanity-client.js";
 
-
 const params = new URLSearchParams(window.location.search);
 const slug = params.get("slug");
-
 
 const query = `
     *[_type == "journal" && slug.current == "${slug}"][0] {
@@ -55,6 +53,8 @@ function formatDate(date) {
 }
 
 
+// LOAD ARTICLE
+
 async function loadArticle() {
     if (!slug) {
         console.error("No article slug found");
@@ -72,133 +72,84 @@ async function loadArticle() {
 
         // HERO
 
-        document.querySelector("#article-label").textContent =
-            article.label;
+        document.querySelector("#article-label").textContent = article.label;
+        document.querySelector("#article-title").textContent = article.title;
+        document.querySelector("#article-date").textContent = formatDate(article.date).toUpperCase();
+        document.querySelector("#article-reading-time").textContent = article.readingTime;
 
-        document.querySelector("#article-title").textContent =
-            article.title;
+        const heroDesktop = document.querySelector("#article-hero-desktop");
+        const heroTablet = document.querySelector("#article-hero-tablet");
+        const heroMobile = document.querySelector("#article-hero-mobile");
 
-        document.querySelector("#article-date").textContent =
-            formatDate(article.date).toUpperCase();
-
-        document.querySelector("#article-reading-time").textContent =
-            article.readingTime;
-
-
-        const heroDesktop =
-            document.querySelector("#article-hero-desktop");
-
-        const heroTablet =
-            document.querySelector("#article-hero-tablet");
-
-        const heroMobile =
-            document.querySelector("#article-hero-mobile");
-
-
-
-        heroDesktop.src =
-            article.heroDesktop;
-
-        heroDesktop.alt =
-            article.title;
-
-        heroTablet.srcset =
-            article.heroTablet;
-
-        heroMobile.srcset =
-            article.heroMobile;
-
+        heroDesktop.src = article.heroDesktop;
+        heroDesktop.alt = article.title;
+        heroTablet.srcset = article.heroTablet;
+        heroMobile.srcset = article.heroMobile;
 
 
         // INTRO
 
-        document.querySelector("#section-one-heading").textContent =
-            article.introHeading;
+        document.querySelector("#section-one-heading").textContent = article.introHeading;
 
-
-        const italicText =
-            document.querySelector("#section-one-intro");
+        const italicText = document.querySelector("#section-one-intro");
 
         if (article.italicText) {
-            italicText.textContent =
-                article.italicText;
+            italicText.textContent = article.italicText;
         } else {
-            italicText.style.display =
-                "none";
+            italicText.style.display = "none";
         }
 
-
-        document.querySelector("#section-one-paragraph").textContent =
-            article.introParagraph;
-
+        document.querySelector("#section-one-paragraph").textContent = article.introParagraph;
 
 
         // SECTION ONE IMAGE
 
-        const sectionOneImage =
-            document.querySelector("#section-one-image");
+        const sectionOneImage = document.querySelector("#section-one-image");
 
-        sectionOneImage.src =
-            article.sectionOneImage;
-
-        sectionOneImage.alt =
-            article.sectionOneHeading;
-
+        sectionOneImage.src = article.sectionOneImage;
+        sectionOneImage.alt = article.sectionOneHeading;
 
 
         // SECTION ONE
 
-        document.querySelector("#section-two-heading").textContent =
-            article.sectionOneHeading;
-
-        document.querySelector("#section-two-paragraph").textContent =
-            article.sectionOneParagraph;
-
+        document.querySelector("#section-two-heading").textContent = article.sectionOneHeading;
+        document.querySelector("#section-two-paragraph").textContent = article.sectionOneParagraph;
 
 
         // SECTION TWO IMAGE
 
-        const sectionTwoImage =
-            document.querySelector("#section-two-image");
+        const sectionTwoImage = document.querySelector("#section-two-image");
 
-        sectionTwoImage.src =
-            article.sectionTwoImage;
-
-        sectionTwoImage.alt =
-            article.sectionTwoHeading;
-
+        sectionTwoImage.src = article.sectionTwoImage;
+        sectionTwoImage.alt = article.sectionTwoHeading;
 
 
         // SECTION TWO
 
-        document.querySelector("#section-three-heading").textContent =
-            article.sectionTwoHeading;
-
-        document.querySelector("#section-three-paragraph").textContent =
-            article.sectionTwoParagraph;
-
+        document.querySelector("#section-three-heading").textContent = article.sectionTwoHeading;
+        document.querySelector("#section-three-paragraph").textContent = article.sectionTwoParagraph;
 
 
         // QUOTE
 
-        const articleQuote =
-            document.querySelector("#article-quote");
+        const articleQuote = document.querySelector("#article-quote");
 
         if (article.quote) {
-            articleQuote.textContent =
-                article.quote;
+            articleQuote.textContent = article.quote;
         } else {
-            articleQuote.style.display =
-                "none";
+            articleQuote.style.display = "none";
         }
 
 
+        // PAGE METADATA
 
-        // PAGE TITLE
+        document.title = `${article.title} | ELAN Journal`;
 
-        document.title =
-            `${article.title} | ELAN Journal`;
-            document.dispatchEvent(new Event("article:loaded"));
+        document.querySelector('meta[name="description"]').content =
+            article.introParagraph ||
+            "Explore stories on architecture, design, destinations, and timeless living from the ELAN Journal.";
+
+        document.dispatchEvent(new Event("article:loaded"));
 
     } catch (error) {
         console.error("Error loading article:", error);
@@ -206,6 +157,7 @@ async function loadArticle() {
 }
 
 
+// LOAD RELATED ARTICLE
 
 async function loadRelatedArticle() {
     try {
@@ -235,6 +187,7 @@ async function loadRelatedArticle() {
         console.error("Error loading related article:", error);
     }
 }
+
 
 loadArticle();
 loadRelatedArticle();

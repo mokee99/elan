@@ -13,6 +13,9 @@ const query = `
     }
 `;
 
+
+// LOAD PROPERTIES
+
 async function loadProperties() {
     if (!propertyGrid) return;
 
@@ -56,8 +59,8 @@ async function loadProperties() {
         }).join('');
 
         if (window.location.hash === "#contact") {
-        document.querySelector("#contact")?.scrollIntoView();
-    }
+            document.querySelector("#contact")?.scrollIntoView();
+        }
 
     } catch (error) {
         console.error('Error loading properties:', error);
@@ -66,6 +69,8 @@ async function loadProperties() {
 
 loadProperties();
 
+
+// CONTACT FORM
 
 const contactForm = document.querySelector(".contact-form");
 

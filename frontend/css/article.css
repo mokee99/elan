@@ -4,8 +4,6 @@
     overflow: hidden;
 }
 
-
-
 .article-hero-bg {
     position: absolute;
     inset: 0;
@@ -43,20 +41,8 @@
     color: var(--clr-beige);
 }
 
-@media (max-width: 767px) and (orientation: landscape) {
-    .article-hero-section {
-        min-height: 650px;
-    }
-
-    .article-hero-content {
-        min-height: 650px;
-        padding-block: 32px;
-    }
-}
-
-
 .article-hero-label {
-    font-family: "Inter", sans-serif;
+    font-family: var(--ff-body);
     font-size: 20px;
     line-height: 20px;
     font-weight: 400;
@@ -72,10 +58,80 @@
     align-items: center;
     gap: 24px;
     margin-top: 32px;
-    font-family: "Inter", sans-serif;
+    font-family: var(--ff-body);
     font-size: 16px;
     line-height: 24px;
     font-weight: 400;
+}
+
+/* HERO ANIMATIONS */
+
+.article-hero-label,
+.article-hero-heading,
+.article-hero-meta {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 1000ms ease,
+        transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.article-hero-label.is-visible,
+.article-hero-heading.is-visible,
+.article-hero-meta.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.article-hero-bg img {
+    transform: scale(1.05);
+    transition: transform 2000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.article-hero-bg img.is-visible {
+    transform: scale(1);
+}
+
+/* MOBILE LANDSCAPE */
+
+@media (max-width: 767px) and (orientation: landscape) {
+    .article-hero-section {
+        min-height: 650px;
+    }
+
+    .article-hero-content {
+        min-height: 650px;
+        padding-block: 32px;
+    }
+}
+
+/* MOBILE PORTRAIT */
+
+@media (max-width: 767px) and (orientation: portrait) {
+    .article-hero-section {
+        min-height: 100svh;
+    }
+
+    .article-hero-content {
+        min-height: 95svh;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .article-hero-label,
+    .article-hero-heading,
+    .article-hero-meta {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .article-hero-bg img {
+        transform: none;
+        transition: none;
+    }
 }
 
 
@@ -85,53 +141,23 @@
     color: var(--clr-black);
 }
 
-@media (max-width: 992px) {
-    .article-content-section {
-        padding-block: 72px;
-    }
-}
-
-@media (max-width: 767px) {
-    .article-content-section {
-        padding-block: 48px;
-    }
-}
-
-
 .article-text-block {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     text-align: center;
 }
-
 
 .article-section-heading {
     max-width: 750px;
 }
 
-
 .article-intro {
     max-width: 750px;
     margin-top: 40px;
-
     font-family: var(--ff-heading);
     font-style: italic;
 }
-
-@media (max-width: 992px) {
-    .article-intro {
-        margin-top: 32px;
-    }
-}
-
-@media (max-width: 767px) {
-    .article-intro {
-        margin-top: 24px;
-    }
-}
-
 
 .article-paragraph {
     max-width: 750px;
@@ -142,66 +168,25 @@
     margin-top: 32px;
 }
 
-@media (max-width: 992px) {
-    .article-paragraph {
-        margin-top: 32px;
-    }
-}
-
-@media (max-width: 767px) {
-    .article-paragraph {
-        margin-top: 24px;
-    }
-
-    .article-intro + .article-paragraph {
-        margin-top: 24px;
-    }
-}
-
-
-.cinematic-journal {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
+.cinematic-journal-wrapper {
+    overflow: hidden;
     margin-top: 96px;
 }
 
-@media (max-width: 992px) {
-    .cinematic-journal {
-        margin-top: 72px;
-    }
+.cinematic-journal {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 96px;
 }
-
-@media (max-width: 767px) {
-    .cinematic-journal {
-        margin-top: 48px;
-    }
-}
-
 
 .article-text-after-image {
     margin-top: 92px;
 }
 
-@media (max-width: 992px) {
-    .article-text-after-image {
-        margin-top: 72px;
-    }
-}
-
-@media (max-width: 767px) {
-    .article-text-after-image {
-        margin-top: 48px;
-    }
-}
-
-
 .article-quote {
     max-width: 750px;
     margin-top: 32px;
-
     font-family: var(--ff-heading);
     font-size: 20px;
     font-weight: 400;
@@ -209,27 +194,119 @@
     line-height: 26px;
 }
 
+/* ARTICLE TEXT ANIMATIONS */
+
+.article-text-block > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 900ms ease,
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.article-text-block > *.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CINEMATIC ANIMATIONS */
+
+.cinematic-journal {
+    transform: scale(1.12);
+    will-change: transform;
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+    .article-content-section {
+        padding-block: 72px;
+    }
+
+    .article-intro {
+        margin-top: 32px;
+    }
+
+    .article-paragraph {
+        margin-top: 32px;
+    }
+
+    .cinematic-journal-wrapper {
+        margin-top: 72px;
+    }
+
+    .cinematic-journal {
+        margin-top: 72px;
+    }
+
+    .article-text-after-image {
+        margin-top: 72px;
+    }
+}
+
+/* MOBILE */
+
 @media (max-width: 767px) {
+    .article-content-section {
+        padding-block: 48px;
+    }
+
+    .article-intro {
+        margin-top: 24px;
+    }
+
+    .article-paragraph {
+        margin-top: 24px;
+    }
+
+    .article-intro + .article-paragraph {
+        margin-top: 24px;
+    }
+
+    .cinematic-journal-wrapper {
+        margin-top: 48px;
+    }
+
+    .cinematic-journal {
+        margin-top: 48px;
+    }
+
+    .article-text-after-image {
+        margin-top: 48px;
+    }
+
     .article-quote {
         margin-top: 24px;
     }
 }
 
 
-/* ============================= */
-/* YOU MAY ALSO LIKE */
-/* ============================= */
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .article-text-block > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .cinematic-journal {
+        transform: none !important;
+        will-change: auto;
+    }
+}
+
 
 .related-articles-section {
     padding-block: 96px;
 }
 
 .related-articles-heading {
-     font-family: var(--ff-heading);
+    font-family: var(--ff-heading);
     font-size: 32px;
     font-weight: 400;
     line-height: 46px;
-
     margin-left: 0.75rem;
     margin-bottom: 48px;
 }
@@ -288,6 +365,37 @@
     line-height: 24px;
 }
 
+/* RELATED ARTICLES ANIMATIONS */
+
+.related-articles-heading,
+.related-articles-grid .journal-card {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 900ms ease,
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.related-articles-heading.is-visible,
+.related-articles-grid .journal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HOVER ANIMATION */
+
+.related-articles-grid .journal-card-image {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .related-articles-grid .journal-card:hover .journal-card-image {
+        transform: scale(1.05);
+    }
+}
+
+/* TABLET */
+
 @media (max-width: 992px) {
     .related-articles-section {
         padding-block: 72px;
@@ -298,6 +406,8 @@
         margin-inline: 32px;
     }
 }
+
+/* MOBILE */
 
 @media (max-width: 767px) {
     .related-articles-section {
@@ -329,140 +439,9 @@
     }
 }
 
-
-/* =========================
-   ARTICLE HERO ANIMATIONS
-========================= */
-
-.article-hero-label,
-.article-hero-heading,
-.article-hero-meta {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-        opacity 1000ms ease,
-        transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.article-hero-label.is-visible,
-.article-hero-heading.is-visible,
-.article-hero-meta.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Background Image Zoom */
-
-.article-hero-bg img {
-    transform: scale(1.05);
-    transition: transform 2000ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.article-hero-bg img.is-visible {
-    transform: scale(1);
-}
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-    .article-hero-label,
-    .article-hero-heading,
-    .article-hero-meta {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .article-hero-bg img {
-        transform: none;
-        transition: none;
-    }
-}
-
-/* =========================
-   CINEMATIC ANIMATIONS
-========================= */
-
-.cinematic-journal-wrapper {
-    overflow: hidden;
-    margin-top: 96px;
-}
-
-.cinematic-journal {
-    display: block;
-    width: 100%;
-    height: auto;
-    transform: scale(1.12);
-    will-change: transform;
-}
-
-@media (max-width: 992px) {
-    .cinematic-journal-wrapper {
-        margin-top: 72px;
-    }
-}
-
-@media (max-width: 767px) {
-    .cinematic-journal-wrapper {
-        margin-top: 48px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cinematic-journal {
-        transform: none !important;
-        will-change: auto;
-    }
-}
-
-/* =========================
-   ARTICLE TEXT ANIMATIONS
-========================= */
-
-.article-text-block > * {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-        opacity 900ms ease,
-        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.article-text-block > *.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* =========================
-   RELATED ARTICLES ANIMATIONS
-========================= */
-
-.related-articles-heading,
-.related-articles-grid .journal-card {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-        opacity 900ms ease,
-        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.related-articles-heading.is-visible,
-.related-articles-grid .journal-card.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Card Image Hover Zoom */
-
-.related-articles-grid .journal-card-image {
-    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .related-articles-grid .journal-card:hover .journal-card-image {
-        transform: scale(1.05);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .article-text-block > *,
     .related-articles-heading,
     .related-articles-grid .journal-card {
         opacity: 1;

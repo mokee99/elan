@@ -64,6 +64,8 @@ const similarQuery = `
 let galleryImages = [];
 let currentGalleryIndex = 0;
 
+// LOAD PROPERTY
+
 async function loadProperty() {
     if (!slug) {
         console.error("No property slug found");
@@ -78,10 +80,16 @@ async function loadProperty() {
             return;
         }
 
-        // PAGE TITLE
+        // PAGE METADATA
+
         document.title = `${property.title} | ELAN Luxury Real Estate`;
 
+        document.querySelector('meta[name="description"]').content =
+            property.descriptionParagraphOne ||
+            "Discover exceptional residences selected by ELAN Luxury Real Estate.";
+
         // HERO GALLERY
+
         const mainImage = document.querySelector("#property-main-image");
         const topRightImage = document.querySelector("#property-top-right-image");
         const bottomLeftImage = document.querySelector("#property-bottom-left-image");
@@ -102,16 +110,19 @@ async function loadProperty() {
         galleryImages = property.gallery || [];
 
         // PROPERTY INTRO
+
         document.querySelector("#property-title").textContent = property.title;
         document.querySelector("#property-location").textContent = property.location;
 
         // STATS
+
         document.querySelector("#property-area").textContent = property.indoorArea;
         document.querySelector("#property-floors").textContent = property.floors;
         document.querySelector("#property-bedrooms").textContent = property.bedrooms;
         document.querySelector("#property-bathrooms").textContent = property.bathrooms;
 
         // VIEW TYPES
+
         const viewTypes = document.querySelector("#property-view-types");
 
         viewTypes.innerHTML = (property.viewTypes || []).map((view) => {
@@ -124,11 +135,13 @@ async function loadProperty() {
         }).join("");
 
         // DESCRIPTION
+
         document.querySelector("#description-one").textContent = property.descriptionParagraphOne || "";
         document.querySelector("#description-two").textContent = property.descriptionParagraphTwo || "";
         document.querySelector("#description-three").textContent = property.descriptionParagraphThree || "";
 
         // FEATURES
+
         const features = document.querySelector("#property-features");
 
         features.innerHTML = (property.features || []).map((feature) => {
@@ -141,6 +154,7 @@ async function loadProperty() {
         }).join("");
 
         // FLOOR PLAN
+
         const floorPlanImage = document.querySelector("#floor-plan-image");
         const floorPlanButton = document.querySelector("#floor-plan-button");
 
@@ -154,6 +168,7 @@ async function loadProperty() {
         }
 
         // PROPERTY DETAILS
+
         const detailsList = document.querySelector("#property-details-list");
 
         detailsList.innerHTML = (property.propertyDetails || []).map((detail) => {
@@ -166,16 +181,21 @@ async function loadProperty() {
         }).join("");
 
         // GALLERY
+
         setupGallery(property.title);
         document.dispatchEvent(new Event("property:loaded"));
 
         // SIMILAR RESIDENCES
+
         await loadSimilarProperties();
 
     } catch (error) {
         console.error("Error loading property:", error);
     }
 }
+
+
+// LOAD SIMILAR PROPERTIES
 
 async function loadSimilarProperties() {
     try {
@@ -219,7 +239,9 @@ async function loadSimilarProperties() {
     }
 }
 
+
 // GALLERY
+
 function setupGallery(title) {
     const modal = document.querySelector("#gallery-modal");
     const openButton = document.querySelector("#open-gallery");
@@ -312,6 +334,8 @@ function closeGallery() {
 loadProperty();
 
 
+// DESCRIPTION TOGGLE
+
 const descriptionToggle = document.querySelector("#description-toggle");
 const descriptionExtra = document.querySelector("#description-extra");
 
@@ -326,5 +350,4 @@ if (descriptionToggle && descriptionExtra) {
         descriptionToggle.setAttribute("aria-expanded", isOpen);
     });
 }
-
 

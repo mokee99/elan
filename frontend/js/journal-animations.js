@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* =========================
-       JOURNAL HERO ANIMATIONS
-    ========================= */
+    // JOURNAL HERO ANIMATIONS
 
     const heroElements = [
         { selector: ".journal-hero-bg img", delay: 100 },
@@ -31,65 +29,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =========================
-   JOURNAL LIST ANIMATIONS
-========================= */
+    // JOURNAL LIST ANIMATIONS
 
-const journalHeading = document.querySelector(".journal-list-heading");
+    const journalHeading = document.querySelector(".journal-list-heading");
 
-if (journalHeading) {
-    const headingObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
+    if (journalHeading) {
+        const headingObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
 
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.5
         });
-    }, {
-        threshold: 0.5
-    });
 
-    headingObserver.observe(journalHeading);
-}
+        headingObserver.observe(journalHeading);
+    }
 
+    // JOURNAL CARDS
 
-/* Journal Cards */
+    const journalGrid = document.querySelector("#journal-grid");
 
-const journalGrid = document.querySelector("#journal-grid");
+    if (journalGrid) {
+        const cardObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
 
-if (journalGrid) {
-    const cardObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
+                const card = entry.target;
+                const cards = [...journalGrid.querySelectorAll(".journal-card")];
+                const index = cards.indexOf(card);
 
-            const card = entry.target;
-            const cards = [...journalGrid.querySelectorAll(".journal-card")];
-            const index = cards.indexOf(card);
+                if (!reducedMotion) {
+                    const columns = window.matchMedia("(max-width: 992px)").matches ? 1 : 2;
+                    card.style.transitionDelay = `${(index % columns) * 150}ms`;
+                }
 
-            if (!reducedMotion) {
-                const columns = window.matchMedia("(max-width: 992px)").matches ? 1 : 2;
-                card.style.transitionDelay = `${(index % columns) * 150}ms`;
-            }
-
-            card.classList.add("is-visible");
-            observer.unobserve(card);
+                card.classList.add("is-visible");
+                observer.unobserve(card);
+            });
+        }, {
+            threshold: 0.2
         });
-    }, {
-        threshold: 0.2
-    });
 
-    const observeJournalCards = () => {
-        journalGrid.querySelectorAll(".journal-card:not(.is-visible)").forEach((card) => {
-            cardObserver.observe(card);
+        const observeJournalCards = () => {
+            journalGrid.querySelectorAll(".journal-card:not(.is-visible)").forEach((card) => {
+                cardObserver.observe(card);
+            });
+        };
+
+        const journalMutationObserver = new MutationObserver(observeJournalCards);
+
+        journalMutationObserver.observe(journalGrid, {
+            childList: true
         });
-    };
 
-    const journalMutationObserver = new MutationObserver(observeJournalCards);
+        observeJournalCards();
+    }
 
-    journalMutationObserver.observe(journalGrid, {
-        childList: true
-    });
-
-    observeJournalCards();
-}
 });

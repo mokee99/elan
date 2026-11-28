@@ -16,8 +16,8 @@
 
 
 @font-face {
-    font-family: "Inter";
-    src: url("../assets/fonts/Inter-Variable.ttf") format("truetype");
+    font-family: "Jost";
+    src: url("../assets/fonts/Jost.ttf") format("truetype");
     font-weight: 100 900;
     font-style: normal;
 }
@@ -33,7 +33,7 @@
     --clr-white: #F5F3EF;
 
     --ff-heading: "Prata", serif;
-    --ff-body: "Inter", sans-serif;
+    --ff-body: "Jost", sans-serif;
 }
 
 html {
