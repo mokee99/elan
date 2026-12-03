@@ -143,11 +143,58 @@ async function loadArticle() {
 
         // PAGE METADATA
 
-        document.title = `${article.title} | ELAN Journal`;
+        const pageTitle = article.title?.trim()
+            ? `${article.title} | ILIRAV Journal`
+            : document.title;
 
-        document.querySelector('meta[name="description"]').content =
-            article.introParagraph ||
-            "Explore stories on architecture, design, destinations, and timeless living from the ELAN Journal.";
+        const description = document.querySelector('meta[name="description"]');
+        const pageDescription = article.introParagraph?.trim()
+            || description?.content
+            || "";
+
+        const socialDescription = pageDescription.length > 124
+            ? `${pageDescription.slice(0, 121).trimEnd()}...`
+            : pageDescription;
+
+        const pageUrl = `https://ilirav.com/article?slug=${encodeURIComponent(slug)}`;
+
+        document.title = pageTitle;
+
+        if (description) {
+            description.content = pageDescription;
+        }
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+
+        if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.rel = "canonical";
+            document.head.appendChild(canonical);
+        }
+
+        canonical.href = pageUrl;
+
+        let ogUrl = document.querySelector('meta[property="og:url"]');
+
+        if (!ogUrl) {
+            ogUrl = document.createElement("meta");
+            ogUrl.setAttribute("property", "og:url");
+            document.head.appendChild(ogUrl);
+        }
+
+        ogUrl.content = pageUrl;
+
+        document.querySelector('meta[property="og:title"]')
+            ?.setAttribute("content", pageTitle);
+
+        document.querySelector('meta[property="og:description"]')
+            ?.setAttribute("content", socialDescription);
+
+        document.querySelector('meta[name="twitter:title"]')
+            ?.setAttribute("content", pageTitle);
+
+        document.querySelector('meta[name="twitter:description"]')
+            ?.setAttribute("content", socialDescription);
 
         document.dispatchEvent(new Event("article:loaded"));
 

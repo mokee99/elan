@@ -82,11 +82,58 @@ async function loadProperty() {
 
         // PAGE METADATA
 
-        document.title = `${property.title} | ELAN Luxury Real Estate`;
+        const pageTitle = property.title?.trim()
+            ? `${property.title} | ILIRAV Real Estate`
+            : document.title;
 
-        document.querySelector('meta[name="description"]').content =
-            property.descriptionParagraphOne ||
-            "Discover exceptional residences selected by ELAN Luxury Real Estate.";
+        const description = document.querySelector('meta[name="description"]');
+        const pageDescription = property.descriptionParagraphOne?.trim()
+            || description?.content
+            || "";
+
+        const socialDescription = pageDescription.length > 124
+            ? `${pageDescription.slice(0, 121).trimEnd()}...`
+            : pageDescription;
+
+        const pageUrl = `https://ilirav.com/property?slug=${encodeURIComponent(slug)}`;
+
+        document.title = pageTitle;
+
+        if (description) {
+            description.content = pageDescription;
+        }
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+
+        if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.rel = "canonical";
+            document.head.appendChild(canonical);
+        }
+
+        canonical.href = pageUrl;
+
+        let ogUrl = document.querySelector('meta[property="og:url"]');
+
+        if (!ogUrl) {
+            ogUrl = document.createElement("meta");
+            ogUrl.setAttribute("property", "og:url");
+            document.head.appendChild(ogUrl);
+        }
+
+        ogUrl.content = pageUrl;
+
+        document.querySelector('meta[property="og:title"]')
+            ?.setAttribute("content", pageTitle);
+
+        document.querySelector('meta[property="og:description"]')
+            ?.setAttribute("content", socialDescription);
+
+        document.querySelector('meta[name="twitter:title"]')
+            ?.setAttribute("content", pageTitle);
+
+        document.querySelector('meta[name="twitter:description"]')
+            ?.setAttribute("content", socialDescription);
 
         // HERO GALLERY
 
